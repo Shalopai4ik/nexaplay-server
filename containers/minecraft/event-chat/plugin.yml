@@ -1,0 +1,13 @@
+name: EventChat
+version: '1.2.2'
+main: EventChat
+api-version: '1.21'
+depend: [event-server-core]
+softdepend: [LuckPerms, Essentials, NexaPrefixes]
+permissions:
+  eventchat.global:
+    default: true
+  eventchat.role.admin:
+    default: false
+  eventchat.role.moderator:
+    default: false

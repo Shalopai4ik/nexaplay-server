@@ -1,0 +1,15 @@
+name: NexaPrefixes
+version: '1.0.0'
+main: ru.nexaplay.prefixes.NexaPrefixes
+api-version: '1.21'
+depend: [TAB]
+commands:
+  prefix:
+    aliases: [prefixes]
+    description: Choose and edit a cosmetic prefix.
+    usage: /prefix
+permissions:
+  nexaprefixes.use:
+    default: true
+  nexaprefixes.custom:
+    default: true

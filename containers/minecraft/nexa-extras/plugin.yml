@@ -1,0 +1,85 @@
+name: NexaExtras
+version: '1.7.2'
+main: NexaExtras
+api-version: '1.21'
+depend: [AuthMe, event-server-core, NexaWinterLobby, SkinsRestorer]
+softdepend: [LuckPerms, NexaChimes]
+commands:
+  gifts:
+    description: Check your plaza gift collection or equip its trail
+    usage: /gifts [equip|off]
+  parkour:
+    description: Start or leave the plaza parkour
+    usage: /parkour [leave]
+  cases:
+    aliases: [case]
+    description: Preview and open cosmetic cases
+  dunes:
+    description: Open Desert Battle Royale
+    usage: /dunes [kits|watch]
+  duneflight:
+    description: Toggle supporter flight in the lobby
+  leaveevent:
+    description: Leave the current match or queue
+  dunetests:
+    description: Enter the early-access test area
+  greeting:
+    description: Customize your NexaPlay join greeting
+  gadgets:
+    description: Open the lobby cosmetics
+  chimesmenu:
+    description: Open the Chimes mode menu in the lobby
+  perks:
+    aliases: [donate]
+    description: Browse supporter privileges
+  achievements:
+    description: Open the achievement album
+  profile:
+    description: View a NexaPlay player profile
+    usage: /profile [player]
+  wardrobe:
+    description: Save and equip cosmetic outfits
+  emotes:
+    description: Open reactions or accept a high five
+    usage: /emotes [accept]
+  news:
+    description: Read the NexaPlay newspaper
+permissions:
+  nexaplay.case.oasis:
+    default: false
+  nexaplay.case.mirage:
+    default: false
+  nexaplay.case.night_dune:
+    default: false
+  nexaplay.rank.shard:
+    default: false
+  nexaplay.rank.spark:
+    default: false
+  nexaplay.rank.glow:
+    default: false
+  nexaplay.rank.pulse:
+    default: false
+  nexaplay.rank.surge:
+    default: false
+  nexaplay.rank.vortex:
+    default: false
+  nexaplay.rank.prism:
+    default: false
+  nexaplay.rank.eclipse:
+    default: false
+  nexaplay.rank.zenith:
+    default: false
+  nexaplay.rank.aether:
+    default: false
+  nexaplay.rank.nexus:
+    default: op
+  nexaplay.perks.vip:
+    default: false
+  nexaplay.perks.mvp:
+    default: false
+    children:
+      nexaplay.perks.vip: true
+  nexaplay.perks.legend:
+    default: false
+    children:
+      nexaplay.perks.mvp: true

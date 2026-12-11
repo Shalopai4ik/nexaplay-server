@@ -1,0 +1,37 @@
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    lobby:
+      display-condition: '%world%=world_lobby'
+      title: '&b&lNexaPlay'
+      lines:
+      - '&#B3F2FFНовогоднее лобби'
+      - '%animation:nexa_lobby_1%'
+      - '%animation:nexa_lobby_2%'
+      - '%animation:nexa_lobby_3%'
+      - '%animation:nexa_lobby_4%'
+      - '&#A9D7EA/event - Меню режимов'
+    desert:
+      display-condition: '%world%=world_desert'
+      title: '&6&lNexaPlay'
+      lines:
+      - '&#FFE1A1Королевская битва'
+      - '%animation:nexa_desert_1%'
+      - '%animation:nexa_desert_2%'
+      - '%animation:nexa_desert_3%'
+      - '%animation:nexa_desert_4%'
+      - '&#D5B785/leaveevent - Выход'
+    blood:
+      display-condition: '%world%=world_blood'
+      title: '&c&lNexaPlay'
+      lines:
+      - '&#FFB0BEКровавая луна'
+      - '%animation:nexa_blood_1%'
+      - '%animation:nexa_blood_2%'
+      - '%animation:nexa_blood_3%'
+      - '%animation:nexa_blood_4%'
+      - '&#DBA4AC/leaveevent - Выход'

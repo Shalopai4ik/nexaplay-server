@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Королевская битва в пустыне — 12 построек для карты арены</title>
+<style>
+  :root{--bg:#f4ecd9;--card:#fffbf0;--line:#e3d5b3;--ink:#3d2f23;--mut:#8a7a63;--acc:#c77b3a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif}
+  .wrap{max-width:1220px;margin:0 auto;padding:22px 18px 40px}
+  header h1{margin:0 0 4px;font-size:28px}
+  header p{margin:0 0 6px;color:var(--mut);max-width:860px}
+  .sum{display:inline-block;background:#efe3c4;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600;color:#7a5a30;margin-bottom:12px}
+  .grouplbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:10px 0 6px}
+  #cards,#cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;transition:.15s;user-select:none}
+  .card:hover{transform:translateY(-2px)}
+  .card.on{border-color:var(--acc);box-shadow:0 4px 14px rgba(160,100,40,.18)}
+  .card .ic{font-size:21px}.card .nm{font-weight:700;margin:3px 0 2px;font-size:13.5px}
+  .card .mt{font-size:12px;color:var(--mut)}
+  .chip{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-top:5px}
+  .easy{background:#e6eed4;color:#5a7a34}.med{background:#f6e3c8;color:#a05e22}.hard{background:#f3d4c8;color:#a04028}
+  main{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start;margin-top:16px}
+  @media(max-width:980px){main{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .vhead{padding:13px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .vhead h2{margin:0;font-size:19px}.vhead .meta{color:var(--mut);font-size:13px}
+  #c3d{display:block;width:100%;height:460px;cursor:grab;touch-action:none;background:linear-gradient(#fdf7e6,#f3e6c8)}
+  #c3d:active{cursor:grabbing}
+  .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+  .ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+  .ctrl .lbl{font-weight:700;font-size:13px;min-width:90px;text-align:center}
+  button{background:#fff;border:1px solid #d8c8a4;border-radius:10px;padding:7px 12px;font:600 13px inherit;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .hint{padding:0 14px 12px;font-size:12px;color:var(--mut)}
+  .side{padding:14px 16px}.side h3{margin:0 0 2px;font-size:16px}
+  .side .sub{font-size:12px;color:var(--mut);margin-bottom:8px}
+  #c2d{display:block;width:100%}
+  #planStatus{font-size:12.5px;color:#7a5a30;min-height:20px;margin:6px 0 8px;font-weight:600}
+  .lrow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed #eadfc2;font-size:13px}
+  .lrow:last-child{border-bottom:0}.lrow .cnt{margin-left:auto;font-weight:700;color:#7a5a30}
+  .sw{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.18);flex:none}
+  section.block{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  section.block h3{margin:0 0 10px;font-size:17px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  th,td{padding:7px 8px;border-bottom:1px solid #eadfc2}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .totals{margin-top:10px;font-weight:700;color:#7a5a30}.note{font-size:12px;color:var(--mut);margin-top:4px}
+  #abDesc{margin:0 0 10px}#abTips{margin:0;padding-left:20px}#abTips li{margin:5px 0}
+  footer{margin-top:18px;font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚔️ Королевская битва в пустыне — Постройки арены</h1>
+    <p>Двенадцать модульных построек для карты режима <b>desertbr</b>: точки спавна по периметру, надёжные укрытия от песчаной бури, зоны лута и археологии (подозрительный песок), стойла верблюдов и ключевые точки интереса вплоть до центральной пирамиды.</p>
+    <span class="sum" id="sumBadge"></span>
+  </header>
+  <div class="grouplbl">Укрытия от бури и точки лута · быстрый темп игры</div>
+  <nav id="cards"></nav>
+  <div class="grouplbl">Ключевые точки интереса (POI) · зоны боёв и финал</div>
+  <nav id="cards2"></nav>
+
+  <main>
+    <div class="panel">
+      <div class="vhead"><h2 id="vName"></h2><span class="meta" id="vMeta"></span></div>
+      <canvas id="c3d"></canvas>
+      <div class="ctrl">
+        <input type="range" id="layerSlider" min="1" max="6" value="6">
+        <span class="lbl" id="layerLabel"></span>
+        <button id="bPlay">▶ Построить</button>
+        <button id="bIso">⧉ Только слой</button>
+        <button id="bRot">⟳ Вращение</button>
+        <button id="bFit">⤢ Сброс вида</button>
+      </div>
+      <div class="hint">Тяни мышью — вращение и наклон · колесо — зум · двойной клик — сброс · ←/→ — слои · пробел — анимация</div>
+    </div>
+    <div class="panel side">
+      <h3 id="planTitle">План слоя</h3>
+      <div class="sub">Вид сверху, север ↑ · бледное — слой ниже · стрелка — ступени · уголок — верхняя плита</div>
+      <canvas id="c2d"></canvas>
+      <div id="planStatus">Наведи на клетку — узнаешь блок</div>
+      <div id="layerList"></div>
+    </div>
+  </main>
+
+  <section class="block">
+    <h3>📦 Материалы и точки привязки плагина (вся постройка)</h3>
+    <table><thead><tr><th></th><th>Блок</th><th class="num">Кол-во</th><th class="num">В стаках</th></tr></thead>
+    <tbody id="matBody"></tbody></table>
+    <div class="totals" id="matTotals"></div>
+    <div class="note">Сундуки (C) и подозрительный песок (u) привязываются к LootTable в <code>desert_br.yml</code>. Сплошные крыши защищают от урона песчаной бури.</div>
+  </section>
+
+  <section class="block">
+    <h3 id="abName"></h3><p id="abDesc"></p><ul id="abTips"></ul>
+  </section>
+
+  <footer>Модули для карты режима «Королевская битва в пустыне» (Paper 1.21.x). Рекомендуемый размер арены: 300×300 блоков, расстояние между укрытиями: 30–50 блоков.</footer>
+</div>
+
+<script>
+"use strict";
+const BLOCKS={
+ S:{n:"Песок",c:"#dbd3a0",sh:"cube"},m:{n:"Гладкий песчаник",c:"#e0d9ac",sh:"cube"},
+ c:{n:"Пиленый песчаник",c:"#d9d09e",sh:"cube"},h:{n:"Резной песчаник",c:"#d5cb96",sh:"cube"},
+ t:{n:"Ступени из гладкого песчаника",c:"#e0d9ac",sh:"stair"},p:{n:"Плита из гладкого песчаника",c:"#e0d9ac",sh:"slabB"},
+ P:{n:"Плита из гладкого песчаника (верх)",c:"#e0d9ac",sh:"slabT"},g:{n:"Гранит",c:"#9a6c58",sh:"cube"},
+ G:{n:"Гранитная ограда",c:"#9a6c58",sh:"wall"},J:{n:"Джунглевое бревно",c:"#7b6038",tc:"#9c7d4e",sh:"cube"},
+ f:{n:"Джунглевый забор",c:"#b88764",sh:"fence"},D:{n:"Джунглевая дверь",c:"#b88764",sh:"door"},
+ d:{n:"Джунглевая дверь (верх)",c:"#b88764",sh:"doorU"},a:{n:"Лестница",c:"#b8945f",sh:"ladder"},
+ T:{n:"Факел",c:"#ffcf3d",sh:"torch"},L:{n:"Фонарь",c:"#f2a93b",sh:"lantern"},
+ w:{n:"Вода",c:"#3f76e4",sh:"water",alpha:.8},l:{n:"Листва джунглей",c:"#4c8f2f",sh:"cube"},
+ b:{n:"Мёртвый куст",c:"#8a6d3b",sh:"bush"},B:{n:"Доменная печь",c:"#6f6f6f",sh:"cube",front:1},
+ F:{n:"Печь",c:"#757575",sh:"cube",front:1},A:{n:"Наковальня",c:"#474747",sh:"anvil"},
+ C:{n:"Сундук с лутом (LootTable)",c:"#a3762f",sh:"chest"},K:{n:"Стол картографа",c:"#8a6a44",tc:"#d8cba8",sh:"cube"},
+ k:{n:"Книжная полка",c:"#b8945f",sh:"shelf"},M:{n:"Магмовый блок",c:"#7a3416",sh:"cube"},
+ o:{n:"Оранжевая терракота",c:"#a25325",sh:"cube"},W:{n:"Белая терракота",c:"#d1b1a1",sh:"cube"},
+ O:{n:"Оранжевый ковёр",c:"#f07613",sh:"carpet"},Y:{n:"Жёлтый ковёр",c:"#f8c527",sh:"carpet"},
+ u:{n:"Подозрительный песок (Артефакт)",c:"#d6c98f",sh:"cube"},x:{n:"Песчаниковая ограда",c:"#d8ca9b",sh:"wall"},
+ e:{n:"Костёр",c:"#ff9d2e",sh:"campfire"}, Q:{n:"Кварцевая колонна",c:"#e8e4dc",tc:"#f2efe8",sh:"cube"},
+ q:{n:"Кварцевый блок",c:"#ece9e4",sh:"cube"}, N:{n:"Золотой блок",c:"#f5d33f",tc:"#fbe87a",sh:"cube"},
+ E:{n:"Стержень Энда",c:"#f0ead8",sh:"endrod",glow:1}, "&":{n:"Стеклянная панель",c:"#c8e8f0",sh:"pane",alpha:.5},
+ "*":{n:"Стекло",c:"#b8d8e8",sh:"glass",alpha:.4}, "~":{n:"Фонарь на цепи",c:"#f2a93b",sh:"hang"},
+ "^":{n:"Джунглевый стол",c:"#b88764",sh:"table2"}, v:{n:"Красная кровать",c:"#b02e26",sh:"bedhead"},
+ n:{n:"Красная кровать (ноги)",c:"#b02e26",sh:"bedfoot"}, V:{n:"Бочка",c:"#7a5a34",sh:"cube"},
+ "+":{n:"Ступени из песчаника",c:"#d8ca9b",sh:"stair"}, z:{n:"Оранжевая глазурованная керамика",c:"#a25325",sh:"cube"},
+ "2":{n:"Грядка",c:"#6b4a2a",sh:"farmland"}, "3":{n:"Пшеница",c:"#d8b83a",sh:"wheat"},
+ s:{n:"Сахарный тростник",c:"#94c147",sh:"cane"}, "4":{n:"Компостница",c:"#7a5a34",sh:"composter"},
+ "#":{n:"Джунглевая калитка",c:"#b88764",sh:"gate"}, H:{n:"Сноп сена",c:"#c9a52c",sh:"cube"},
+ "5":{n:"Точило",c:"#8a8a8a",sh:"grindstone"}, "6":{n:"Камнерез",c:"#7a7a7a",sh:"stonecutter"},
+ i:{n:"Подзорная труба",c:"#c9a04e",sh:"telescope"}, U:{n:"Кафедра",c:"#b8945f",sh:"lectern"},
+ R:{n:"Редстоун-блок (Точка спавна / Якорь)",c:"#b5241c",sh:"cube"},
+ I:{n:"Железная решётка",c:"#7f878a",sh:"pane",alpha:.85},
+ r:{n:"Красный песчаник",c:"#b55e28",sh:"cube"},
+ y:{n:"Пиленый красный песчаник",c:"#a85420",sh:"cube"}
+};
+
+const BUILDINGS=[
+{icon:"⛺",name:"Навес кочевника (Укрытие)",group:0,
+ desc:"Быстрое придорожное укрытие 5×5 от песчаной бури. Сплошная крыша из терракоты гарантирует защиту от урона бури для 2–3 игроков, внутри — стартовый сундук с припасами.",
+ tips:["Ставь каждые 35–45 блоков вдоль основных троп каньона.","Сплошной слой терракоты наверху полностью перекрывает свет неба (LightFromSky < 15).","Открыт со всех сторон — внутри легко устроить засаду во время бури."],
+ layers:[["cSSSc","SmmmS","SmmmS","SmmmS","cSSSc"],["f...f",".....","..C..",".....","f...f"],["f...f",".....",".....",".....","f...f"],["ooooo","oWWWo","oWWWo","oWWWo","ooooo"]]},
+{icon:"🎯",name:"Подиум старта (Периметр)",group:0,
+ desc:"Точка спавна игрока на краю арены (размещается по кругу через 25–35 блоков). Красный блок в центре — координата телепорта для config.yml, рядом — сундук первого лута и укрытие от первой бури.",
+ tips:["Запиши координаты центрального блока (R) в список spawn-points в desert_br.yml.","Навес сзади позволяет сразу переждать бурю, если она начнётся в начале матча.","Сундук (C) заполняй базовым лутом: деревянный меч, еда и кожаная броня."],
+ layers:[["ccccc","cmmmc","cmRmc","cmmmc","ccccc"],["h...h",".....",".....",".....","....."],["h...h",".....",".....",".....","....."],["PPPPP","PPPPP",".....",".....","....."],[".....","..C..",".....",".....","....."]]},
+{icon:"🏺",name:"Раскопки археолога",group:0,
+ desc:"Небольшая зона раскопок 6×6: тентовый козырёк от бури, 3 блока подозрительного песка с шансом выкопать Посох песчаного вихря или свисток верблюда, плюс сундук с кисточками.",
+ tips:["Подозрительный песок (u) плагин обновляет перед каждым раундом с кастомной LootTable.","В сундук (C) положи кисточки (Brush), чтобы игроки могли раскапывать блоки.","Крыша 3×6 закрывает игрока от бури прямо во время раскопок."],
+ layers:[["SSSSSS","SmmmmS","SuuuSS","SmmmSS","SSSSSS","SSSSSS"],["f....f","......","......","......",".....C","......"],["f....f","......","......","......","......","......"],["WWWWWW","oooooo","WWWWWW","......","......","......"]]},
+{icon:"🐪",name:"Стойло верблюдов",group:0,
+ desc:"Небольшой загон 7×6 на окраине дюн: навес с сеном, поилка с водой и точка спавна приручённого оседланного верблюда для быстрого пересечения арены.",
+ tips:["Спавнь приручённого верблюда с седлом в центре загона (4, 2, 4) при старте матча.","Крыша из плит и терракоты защищает всадника от песчаной бури.","Два входа без калиток позволяют быстро выехать в любую сторону."],
+ layers:[["cSSSSSc","SmmmmmS","SmmwmmS","SmmmmmS","SmmmmmS","cSSSSSc"],["f.f.f.f","f..H..f",".......",".......","f.....f","f.f.f.f"],["f.....f","f.....f",".......",".......","f.....f","f.....f"],["ppppppp","ooooooo","WWWWWWW","ooooooo","ppppppp","......."]]},
+{icon:"🪨",name:"Скальный грот каньона",group:0,
+ desc:"Естественное укрытие в стене каньона из красного и обычного песчаника с узким входом. Идеально для засад, перевязки и пережидания бури в узких проходах.",
+ tips:["Красный песчаник (r, y) визуально отделяет стены каньона от построек.","Внутри спрятан сундук (C) и блок подозрительного песка (u) в углу.","Узкий проход в 2 блока легко контролировать Посохом песчаного вихря."],
+ layers:[["rrrrrrr","rymmmry","rmmmmry","rmmmmry","rymmmry","rr...rr"],["ryyyyyr","rmC..ur","r.....r","r.....r","rm...mr","r.....r"],["ryyyyyr","rm...mr","r.....r","r.....r","rm...mr","r.....r"],["rrrrrrr","ryyyyyr","ryyyyyr","ryyyyyr","ryyyyyr","rrrrrrr"],["..rrr..",".rrrrr.",".rrrrr.","..rrr..",".......","......."]]},
+{icon:"🔥",name:"Сигнальный пост с костром",group:0,
+ desc:"Маленькая смотровая вышка 5×5 на возвышенности: дым костра служит ориентиром в пыльной дымке, под навесом нижнего яруса можно укрыться от бури и забрать средний лут.",
+ tips:["Дым костра виден издалека и помогает игрокам ориентироваться во время бури.","Нижний ярус полностью закрыт перекрытием от бури.","Наверх ведёт лестница — отличная позиция для лучника."],
+ layers:[["ccccc","cmmmc","cmmmc","cmmmc","ccccc"],["c...c","..C..",".....","....a","c...c"],["c...c",".....",".....","....a","c...c"],["mmmmm","mmmmm","mmmmm","mmmm.","mmmmm"],["x...x",".....","..e..",".....","x...x"]]},
+{icon:"🏛️",name:"Центральная пирамида (Финал)",group:1,
+ desc:"Главная доминанта карты 13×13, куда сжимается WorldBorder. Четыре входа по сторонам света ведут в главный зал с золотым саркофагом, 4 сундуками топ-лута и подозрительным песком.",
+ tips:["Задай центр (7, 2, 7) как центр WorldBorder в desert_br.yml (финальный диаметр ~20–25 блоков).","Внутри гарантированно спавнятся артефакты (Посох вихря, зелья прыгучести и огнестойкости).","Высокий свод пирамиды полностью защищает от песчаной бури во время финальной схватки."],
+ layers:[["ccccccccccccc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cmmmmmmmmmmmc","cccc+++++cccc"],["cmmmm...mmmmc","mC..u...u..Cm","m...........m","m...........m",".....mmm.....",".T...mNm...T.",".....mmm.....","m...........m","m...........m","mC..u...u..Cm","cmmmm...mmmmc",".............","............."],["cm+++...+++mc","m...........m","m...........m","m...........m",".....xhx.....",".....xEx.....",".....xhx.....","m...........m","m...........m","m...........m","cm+++...+++mc",".............","............."],[".ccccccccccc.",".cmmmmmmmmmc.",".cm.......mc.",".cm.......mc.",".cm.......mc.",".cm.......mc.",".cm.......mc.",".cm.......mc.",".cm.......mc.",".cmmmmmmmmmc.",".ccccccccccc.",".............","............."],["..ttttttttt..","..tmmmmmmmt..","..tm.....mt..","..tm.....mt..","..tm.....mt..","..tm.....mt..","..tm.....mt..","..tm.....mt..","..tmmmmmmmt..","..ttttttttt..",".............",".............","............."],["...ttttttt...","...tmmmmmt...","...tm...mt...","...tm...mt...","...tm...mt...","...tm...mt...","...tmmmmmt...","...ttttttt...",".............",".............",".............",".............","............."],["....ttttt....","....tmmmt....","....tm.mt....","....tmmmt....","....ttttt....",".............",".............",".............",".............",".............",".............",".............","............."],[".....ttt.....",".....tNt.....",".....ttt.....",".............",".............",".............",".............",".............",".............",".............",".............",".............","............."]]},
+{icon:"🌴",name:"Оазис караванов",group:1,
+ desc:"Большой оазис 11×11: центральный водоём для спасения от огня, две пальмы, навес торговца с укрытием от бури, 2 сундука и стойка для привязи верблюдов.",
+ tips:["Вода в центре помогает сбить горение и замедляет преследователей.","Размести 2–3 оазиса на средней дистанции от пирамиды как ключевые точки ротации.","Навес в углу спасает от бури, но оставляет обзор на водоём."],
+ layers:[["SSSSSSSSSSS","SmmmmmmmmmS","SmmwwwwwmmS","SmmwwwwwmmS","SmmwwwwwmmS","SmmwwwwwmmS","SmmmmmmmmmS","SmmmmmmmmmS","SSSSSSSSSSS","SSSSSSSSSSS","SSSSSSSSSSS"],[".........b.",".J.........","...........","...........","...........","...........",".........b.",".f...f...f.",".fC..u..Cf.",".f...f...f.","..........."],[".........b.",".J.........","...........","...........","...........","...........","...........",".f.......f.","...........",".f.......f.","..........."],[".lll.......",".lJl.......",".lll.......","...........","...........","...........","...........",".ooooooooo.",".WWWWWWWWW.",".ooooooooo.","..........."],["..l........",".lll.......","..l........","...........","...........","...........","...........","...........","...........","...........","..........."]]},
+{icon:"⛏️",name:"Вход в заброшенную шахту",group:1,
+ desc:"Укреплённый портал в подземный туннель 9×9 с деревянными крепями, вагонеткой-сундуком, рельсами и залежами подозрительного песка в обвале.",
+ tips:["Отличная точка для соединения с подземными ходами под каньоном.","Плотная крыша из песчаника и балок защищает от бури на всей глубине портала.","Бочки (V) и сундук (C) содержат снаряжение и зелья."],
+ layers:[["rrrrrrrrr","rymmmmmyr","rmmmmmmmr","rmmmmmmmr","rmmmmmmmr","rmmmmmmmr","rmmmmmmmr","cSSSSSSSc","cSSSSSSSc"],["rymmummyr","rJ.....Jr","rV..C..Vr","rJ.....Jr","r.......r","rJ.....Jr","r.......r","f.......f","........."],["rymmmmmyr","rJ.....Jr","r.......r","rJ.....Jr","r.......r","rJ.....Jr","r.......r","f.......f","........."],["rrrrrrrrr","rJJJJJJJr","rmmmmmmmr","rJJJJJJJr","rmmmmmmmr","rJJJJJJJr","rmmmmmmmr","ppppppppp","........."],["..rrrrr..",".rrrrrrr.",".rrrrrrr.","..rrrrr..",".........",".........",".........",".........","........."]]},
+{icon:"🌉",name:"Разрушенный акведук",group:1,
+ desc:"Древний мост-водовод 13×5 через ущелье. Нижние арки служат укрытием от песчаной бури, а верхний пролёт — тактической высотой с сундуком в центре.",
+ tips:["Ставь поперек узких участков каньона как мост между высотами.","Под тремя сводами акведука помещается целый отряд во время бури.","Пролом в верхнем желобе заставляет игроков перепрыгивать или использовать зелье прыгучести."],
+ layers:[["cccc.....cccc","cmmc.....cmmc","cmmc.....cmmc","cmmc.....cmmc","cccc.....cccc"],["h..h.....h..h","............h",".............","............h","h..h.....h..h"],["h..h.....h..h",".............",".............",".............","h..h.....h..h"],["tttt.....tttt","mmmm.....mmmm","mmmm.....mmmm","mmmm.....mmmm","tttt.....tttt"],["ccccccccccccc","mmmmmmCmmmmmm","mmwww...wwwmm","mmmmmm.mmmmmm","ccccccccccccc"],["x.x.x...x.x.x",".............",".............",".............","x.x.x...x.x.x"]]},
+{icon:"🏰",name:"Засыпанный форпост",group:1,
+ desc:"Полуразрушенная пограничная башня 9×9 с внутренним двором, лестницей на стену, двумя сундуками, кузницей и надёжным казематом от бури.",
+ tips:["Внутренний каземат закрыт крышей и защищает от бури, а открытый двор простреливается со стен.","На стене удобно отстреливаться или отбрасывать врагов Посохом вихря.","Внутри двора размещены два блока подозрительного песка."],
+ layers:[["ccccccccc","cmmmmmmmc","cmmmmmmmc","cmmmmmmmc","cmmmmmmmc","cmmmmmmmc","cmmmmmmmc","cmmmmmmmc","ccc+++ccc"],["cmmmgmmmc","mB..u..Cm","m.......m","m.......m","m.......m","m......am","mT..u..Cm","cmm...mmc","........."],["cmmmgmmmc","m.......m","m.......m","m.......m","m.......m","m......am","m.......m","cmm...mmc","........."],["ttttgtttt","tPPPPPPPt","tPP...PPt","tPP...PPt","tPP...PPt","tPP...aPt","tPPPPPPPt","ttttttttt","........."],["x.x.g.x.x",".........",".........",".........",".........",".........",".........","x.x...x.x","........."]]},
+{icon:"🗿",name:"Обелиск песчаной бури",group:1,
+ desc:"Древний монумент 9×9 с кварцевыми колоннами, золотым навершием и 4 боковыми алтарями-навесами. Высокий ориентир, видимый с любой точки карты.",
+ tips:["Используй как визуальный маяк в разных секторах карты (Север, Юг, Запад, Восток).","Под четырьмя боковыми крыльями можно укрыться от бури, но придётся делить место с врагами.","В центре у основания спрятаны сундук с артефактом и подозрительный песок."],
+ layers:[["..ccccc..",".cmmmmmc.","cmmmmmmmc","cmmzhzmmc","cmmhNhmmc","cmmzhzmmc","cmmmmmmmc",".cmmmmmc.","..ccccc.."],[".........","..Q...Q..","...C.u...",".Q.....Q.","....N....",".Q.....Q.","...u.C...","..Q...Q..","........."],[".........","..Q...Q..",".........",".Q.....Q.","....h....",".Q.....Q.",".........","..Q...Q..","........."],[".........",".ppppppp.",".p.....p.",".p..h..p.",".p.hNh.p.",".p..h..p.",".p.....p.",".ppppppp.","........."],[".........",".........",".........","....h....","...hEh...","....h....",".........",".........","........."],[".........",".........",".........",".........","....Q....",".........",".........",".........","........."],[".........",".........",".........",".........","....N....",".........",".........",".........","........."],[".........",".........",".........",".........","....E....",".........",".........",".........","........."]]}
+];
+
+const $=id=>document.getElementById(id);
+const state={bi:0,layer:1,isolate:false,playing:false};
+const view={theta:-0.6,tilt:0.5,zoom:1};
+let model=null,planGeom=null,playTimer=null,rotTimer=null;
+
+function compile(b){const L=b.layers,h=L.length,d=L[0].length,w=L[0][0].length,cx=(w-1)/2,cz=(d-1)/2,blocks=[];
+ for(let y=0;y<h;y++)for(let z=0;z<d;z++)for(let x=0;x<w;x++){const k=L[y][z][x];if(k===".")continue;
+  const dx=x-cx,dz=z-cz;let fx=0,fz=0;if(Math.abs(dx)>=Math.abs(dz))fx=dx>=0?1:-1;else fz=dz>=0?1:-1;
+  blocks.push({x,y,z,k,fx,fz});}
+ return{blocks,w,h,d,b};}
+const hash=(x,y,z)=>{const n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n);};
+function shade(hex,br){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+ return`rgb(${Math.min(255,Math.round(r*br))},${Math.min(255,Math.round(g*br))},${Math.min(255,Math.round(b*br))})`;}
+function fitCanvas(cv){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);return{ctx,W,H};}
+
+function boxesFor(b){const{x,y,z,k,fx,fz}=b,def=BLOCKS[k],B=[];
+ const add=(x0,y0,z0,x1,y1,z1,col,o)=>B.push(Object.assign({x0:x+x0,y0:y+y0,z0:z+z0,x1:x+x1,y1:y+y1,z1:z+z1,col:col||def.c,k},o||{}));
+ switch(def.sh){
+  case"slabB":add(0,0,0,1,.5,1);break;
+  case"slabT":add(0,.5,0,1,1,1);break;
+  case"stair":add(0,0,0,1,.5,1);if(fz<0)add(0,.5,0,1,1,.5);else if(fz>0)add(0,.5,.5,1,1,1);else if(fx>0)add(.5,.5,0,1,1,1);else add(0,.5,0,.5,1,1);break;
+  case"carpet":add(0,0,0,1,.07,1);break;
+  case"fence":add(.375,0,.375,.625,1,.625);break;
+  case"wall":add(.3,0,.3,.7,.8,.7);add(.22,.8,.22,.78,1,.78);break;
+  case"torch":add(.44,0,.44,.56,.55,.56,"#8a6d3b");add(.40,.55,.40,.60,.74,.60,"#ffd23e",{glow:1});break;
+  case"lantern":add(.33,.06,.33,.67,.5,.67,"#f2a93b",{glow:1});add(.38,.5,.38,.62,.62,.62,"#3f3f46");add(.3,0,.3,.7,.06,.7,"#3f3f46");break;
+  case"hang":add(.47,.55,.47,.53,1,.53,"#3f3f46");add(.33,.12,.33,.67,.55,.67,"#f2a93b",{glow:1});add(.38,.55,.38,.62,.62,.62,"#3f3f46");add(.36,.06,.36,.64,.12,.64,"#3f3f46");break;
+  case"door":case"doorU":{const t=.14;if(fz>0)add(.03,0,1-t,.97,1,1);else if(fz<0)add(.03,0,0,.97,1,t);else if(fx>0)add(1-t,0,.03,1,1,.97);else add(0,0,.03,t,1,.97);break;}
+  case"gate":{const t=.12;if(fz>0)add(.05,0,1-t,.95,.85,1);else if(fz<0)add(.05,0,0,.95,.85,t);else if(fx>0)add(1-t,0,.05,1,.85,.95);else add(0,0,.05,t,.85,.95);break;}
+  case"pane":{const t=.1;if(fz>0)add(.02,0,1-t,.98,1,1);else if(fz<0)add(.02,0,0,.98,1,t);else if(fx>0)add(1-t,0,.02,1,1,.98);else add(0,0,.02,t,1,.98);break;}
+  case"glass":add(0,0,0,1,1,1);break;
+  case"ladder":{const t=.1;if(fz>0)add(.1,0,1-t,.9,1,1);else if(fz<0)add(.1,0,0,.9,1,t);else if(fx>0)add(1-t,0,.1,1,1,.9);else add(0,0,.1,t,1,.9);break;}
+  case"water":add(.02,0,.02,.98,.8,.98);break;
+  case"bush":add(.25,0,.46,.75,.5,.54);add(.46,0,.25,.54,.5,.75);break;
+  case"campfire":add(.08,0,.36,.92,.2,.64,"#6b4a2a");add(.36,0,.08,.64,.2,.92,"#6b4a2a");add(.36,.2,.36,.64,.55,.64,"#ff9d2e",{glow:1});add(.43,.55,.43,.57,.74,.57,"#ffd23e",{glow:1});break;
+  case"anvil":add(.25,0,.2,.75,.18,.8);add(.38,.18,.35,.62,.45,.65);add(.1,.45,.28,.9,.8,.72);break;
+  case"chest":add(.06,0,.06,.94,.85,.94);break;
+  case"shelf":add(0,0,0,1,1,1);break;
+  case"endrod":add(.42,0,.42,.58,1,.58,"#f0ead8",{glow:1});break;
+  case"table2":add(.4,0,.4,.6,.85,.6);add(.05,.85,.05,.95,.98,.95);break;
+  case"bedhead":add(0,0,0,1,.5,1);add(.12,.5,.06,.88,.62,.36,"#e8e8e8");break;
+  case"bedfoot":add(0,0,0,1,.5,1);break;
+  case"farmland":add(0,0,0,1,.94,1);break;
+  case"wheat":add(.12,0,.4,.26,.65,.6);add(.44,0,.4,.58,.7,.6);add(.74,0,.4,.88,.6,.6);break;
+  case"cane":add(.32,0,.32,.68,1,.68);break;
+  case"composter":add(0,0,0,1,.85,1);break;
+  case"grindstone":add(.25,0,.25,.75,.25,.75,"#6a6a6a");add(.3,.25,.38,.7,.75,.62,"#9a9a9a");break;
+  case"stonecutter":add(0,0,0,1,.45,1);add(.46,.45,.2,.54,.85,.8,"#c0c0c0");break;
+  case"telescope":add(.42,0,.42,.58,.45,.58,"#5a4a3a");add(.30,.45,.30,.52,.65,.52,"#c9a04e");add(.42,.60,.42,.64,.80,.64,"#d8b05e");add(.54,.75,.54,.78,.97,.78,"#e8c06e");break;
+  case"lectern":add(.2,0,.2,.8,.15,.8);add(.42,.15,.42,.58,.65,.58);add(.15,.65,.15,.85,.82,.85);add(.25,.82,.3,.75,.9,.7,"#e8e0d0");break;
+  default:add(0,0,0,1,1,1);
+ }return B;}
+function fp(q,u,v){const ax=q[0].x+(q[1].x-q[0].x)*u,ay=q[0].y+(q[1].y-q[0].y)*u,bx=q[3].x+(q[2].x-q[3].x)*u,by=q[3].y+(q[2].y-q[3].y)*u;return{x:ax+(bx-ax)*v,y:ay+(by-ay)*v};}
+function quad(ctx,q,u0,v0,u1,v1,fill,stroke){const a=fp(q,u0,v0),b=fp(q,u1,v0),c=fp(q,u1,v1),d=fp(q,u0,v1);
+ ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+function lineOn(ctx,q,u0,v0,u1,v1,style,lw){const a=fp(q,u0,v0),b=fp(q,u1,v1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=style;ctx.lineWidth=lw||1;ctx.stroke();}
+
+function render3d(){const cv=$("c3d"),{ctx,W,H}=fitCanvas(cv),m=model;
+ const c=Math.cos(view.theta),s=Math.sin(view.theta),t=view.tilt;
+ const base=Math.min((W-70)/((m.w+m.d)*0.866),(H-70)/((m.w+m.d)*0.5+m.h));
+ const sc=base*view.zoom,cx=m.w/2,cz=m.d/2,cy=m.h*0.45,ox=W/2,oy=H/2+8;
+ const prj=(x,y,z)=>{const X=x-cx,Z=z-cz,Y=y-cy,rx=X*c-Z*s,rz=X*s+Z*c;return{x:ox+(rx-rz)*0.866*sc,y:oy+(rx+rz)*t*sc-Y*sc,d:rx+rz+2*t*Y};};
+ const drawBox=box=>{const P=[];for(let i=0;i<8;i++)P.push(prj(i&1?box.x1:box.x0,i&2?box.y1:box.y0,i&4?box.z1:box.z0));
+  const def=BLOCKS[box.k]||{},hv=box.k==="l"?0.9+0.2*hash(box.x0,box.y0,box.z0):0.965+0.07*hash(box.x0,box.y0,box.z0);
+  const faces=[{n:[1,0,0],q:[P[3],P[7],P[5],P[1]]},{n:[-1,0,0],q:[P[2],P[6],P[4],P[0]]},{n:[0,0,1],q:[P[6],P[7],P[5],P[4]]},{n:[0,0,-1],q:[P[3],P[2],P[0],P[1]]}];
+  ctx.globalAlpha=def.alpha||1;
+  const paint=(q,br,isTop,n)=>{const col=shade(isTop&&def.tc?def.tc:box.col,br*hv);
+   ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let i=1;i<4;i++)ctx.lineTo(q[i].x,q[i].y);ctx.closePath();
+   ctx.fillStyle=col;ctx.fill();ctx.strokeStyle="rgba(80,55,25,.20)";ctx.lineWidth=1;ctx.stroke();
+   const dk=shade(box.col,br*0.72);
+   if(!isTop&&(box.k==="c"||box.k==="y"))lineOn(ctx,q,.05,.48,.95,.48,dk,1);
+   if(isTop&&(box.k==="c"||box.k==="y"))quad(ctx,q,.1,.1,.9,.9,null,dk);
+   if(!isTop&&box.k==="h"){quad(ctx,q,.22,.22,.78,.78,null,dk);quad(ctx,q,.38,.38,.62,.62,dk,null);}
+   if(!isTop&&box.k==="Q"){lineOn(ctx,q,.33,.02,.33,.98,dk,1);lineOn(ctx,q,.67,.02,.67,.98,dk,1);}
+   if(!isTop&&box.k==="V"){lineOn(ctx,q,.02,.3,.98,.3,dk,1);lineOn(ctx,q,.02,.7,.98,.7,dk,1);}
+   if(isTop&&box.k==="V")quad(ctx,q,.2,.2,.8,.8,null,dk);
+   if(!isTop&&box.k==="H"){lineOn(ctx,q,.02,.35,.98,.35,dk,1);lineOn(ctx,q,.02,.65,.98,.65,dk,1);}
+   if(box.k==="z"){quad(ctx,q,.2,.2,.8,.8,"#e07a28",null);quad(ctx,q,.38,.38,.62,.62,"#f2a04e",null);}
+   if(isTop&&box.k==="N")quad(ctx,q,.15,.15,.85,.85,"#fbe87a",null);
+   if(isTop&&box.k==="R")quad(ctx,q,.18,.18,.82,.82,"#ff5c4d",null);
+   if(!isTop&&def.front&&n&&n[0]===-box.fx&&n[2]===-box.fz){quad(ctx,q,.18,.3,.82,.9,"#2f2f2f",null);if(box.k==="B")quad(ctx,q,.3,.55,.7,.75,"#e07a28",null);}
+   if(!isTop&&box.k==="C"){lineOn(ctx,q,.02,.36,.98,.36,dk,1);if(n&&n[0]===-box.fx&&n[2]===-box.fz)quad(ctx,q,.42,.28,.58,.52,"#c9c9c9",null);}
+   if(isTop&&box.k==="u"){quad(ctx,q,.28,.28,.38,.38,dk,null);quad(ctx,q,.58,.42,.68,.52,dk,null);quad(ctx,q,.42,.62,.52,.72,dk,null);}
+   if(!isTop&&(box.k==="D"||box.k==="d")){lineOn(ctx,q,.08,.02,.08,.98,dk,1);lineOn(ctx,q,.92,.02,.92,.98,dk,1);}
+   if(!isTop&&box.k==="a")[.18,.5,.82].forEach(v=>lineOn(ctx,q,.05,v,.95,v,dk,1.2));
+   if(isTop&&box.k==="J"){quad(ctx,q,.2,.2,.8,.8,null,dk);quad(ctx,q,.38,.38,.62,.62,null,dk);}
+  };
+  for(const f of faces){const rnx=f.n[0]*c-f.n[2]*s,rnz=f.n[0]*s+f.n[2]*c;if(rnx+rnz<=1e-4)continue;
+   const br=box.glow?1.02:0.80+0.17*(rnx-rnz)*0.7071;paint(f.q,br,false,f.n);}
+  paint([P[2],P[3],P[7],P[6]],box.glow?1.05:(box.k==="w"?1.15:1.04),true,null);ctx.globalAlpha=1;};
+ drawBox({x0:-1.3,y0:-.14,z0:-1.3,x1:m.w+1.3,y1:0,z1:m.d+1.3,col:"#e9e0bf",k:"_g"});
+ const pc=prj(cx,0,cz),grd=ctx.createRadialGradient(pc.x,pc.y,4,pc.x,pc.y,(m.w+m.d)*0.3*sc);
+ grd.addColorStop(0,"rgba(90,60,20,.16)");grd.addColorStop(1,"rgba(90,60,20,0)");
+ ctx.fillStyle=grd;ctx.beginPath();ctx.ellipse(pc.x,pc.y,(m.w+m.d)*0.3*sc,(m.w+m.d)*0.3*sc*t,0,0,Math.PI*2);ctx.fill();
+ const boxes=[];for(const b of m.blocks){if(state.isolate?b.y!==state.layer-1:b.y>state.layer-1)continue;
+  for(const bx of boxesFor(b)){bx.fx=b.fx;bx.fz=b.fz;boxes.push(bx);}}
+ for(const bx of boxes){const p=prj((bx.x0+bx.x1)/2,(bx.y0+bx.y1)/2,(bx.z0+bx.z1)/2);bx.depth=p.d;}
+ boxes.sort((a,b)=>a.depth-b.depth);for(const bx of boxes)drawBox(bx);
+ const nx=(s+c)*0.866,ny=(s-c)*t,nl=Math.hypot(nx,ny)||1,ax=28,ay=32,bx2=ax+nx/nl*20,by2=ay+ny/nl*20;
+ ctx.strokeStyle="#a05e22";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx2,by2);ctx.stroke();
+ ctx.fillStyle="#a05e22";ctx.beginPath();ctx.arc(bx2,by2,3,0,Math.PI*2);ctx.fill();ctx.font="700 12px Segoe UI";ctx.fillText("С",bx2+5,by2+4);}
+
+function renderPlan(){const cv=$("c2d"),m=model,L=state.layer-1,wrapW=cv.parentElement.clientWidth-32;
+ const cell=Math.max(12,Math.min(38,Math.floor(Math.min((wrapW-10)/m.w,300/m.d))));
+ cv.style.height=(m.d*cell+30)+"px";const{ctx,W}=fitCanvas(cv);
+ const ox=Math.round((W-m.w*cell)/2),oy=24;planGeom={ox,oy,cell};
+ ctx.font="700 12px Segoe UI";ctx.fillStyle="#a05e22";ctx.fillText("С ↑",ox,14);
+ const glyph=(k,x,z,px,py)=>{const cxp=px+cell/2,cyp=py+cell/2,r=cell*0.22;
+  ctx.save();ctx.translate(cxp,cyp);ctx.strokeStyle="rgba(60,40,15,.55)";ctx.fillStyle="rgba(60,40,15,.45)";ctx.lineWidth=1.4;
+  const b=m.blocks.find(b=>b.y===L&&b.x===x&&b.z===z);
+  if(k==="t"||k==="+"){let ang=0;if(b){if(b.fz>0)ang=Math.PI;else if(b.fx>0)ang=Math.PI/2;else if(b.fx<0)ang=-Math.PI/2;}
+   ctx.rotate(ang);ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r*.85,r*.75);ctx.lineTo(-r*.85,r*.75);ctx.closePath();ctx.fill();}
+  else if(k==="p")ctx.strokeRect(-cell*.3,-cell*.3,cell*.6,cell*.6);
+  else if(k==="P"){ctx.beginPath();ctx.moveTo(cell*.5,-cell*.5);ctx.lineTo(cell*.5,-cell*.14);ctx.lineTo(cell*.14,-cell*.5);ctx.closePath();ctx.fill();}
+  else if(k==="f"||k==="x"||k==="G")ctx.fillRect(-cell*.17,-cell*.17,cell*.34,cell*.34);
+  else if(k==="T"||k==="L"||k==="~"){ctx.fillStyle="#e08a1e";ctx.beginPath();ctx.arc(0,0,cell*.14,0,Math.PI*2);ctx.fill();}
+  else if(k==="e"){ctx.fillStyle="#e08a1e";ctx.beginPath();ctx.arc(0,0,cell*.16,0,Math.PI*2);ctx.fill();ctx.stroke();}
+  else if(k==="E"){ctx.fillStyle="#f0ead8";ctx.beginPath();ctx.arc(0,0,cell*.13,0,Math.PI*2);ctx.fill();ctx.stroke();}
+  else if(k==="D"||k==="d"||k==="a"||k==="&"){const th=cell*.16;
+   if(b&&b.fz>0)ctx.fillRect(-cell*.44,cell*.5-th,cell*.88,th);else if(b&&b.fz<0)ctx.fillRect(-cell*.44,-cell*.5,cell*.88,th);
+   else if(b&&b.fx>0)ctx.fillRect(cell*.5-th,-cell*.44,th,cell*.88);else ctx.fillRect(-cell*.5,-cell*.44,th,cell*.88);}
+  else if(k==="w"){ctx.strokeStyle="#2b5cc4";ctx.beginPath();ctx.arc(-cell*.12,0,cell*.12,Math.PI*.15,Math.PI*.85,true);ctx.stroke();}
+  else if(k==="C"||k==="B"||k==="V")ctx.fillRect(-cell*.18,-cell*.18,cell*.36,cell*.36);
+  else if(k==="u"){[[-.2,-.15],[.15,0],[-.05,.2]].forEach(p=>{ctx.beginPath();ctx.arc(p[0]*cell,p[1]*cell,1.6,0,Math.PI*2);ctx.fill();});}
+  else if(k==="R"){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,0,cell*.18,0,Math.PI*2);ctx.fill();}
+  else if(k==="J"){ctx.beginPath();ctx.arc(0,0,cell*.26,0,Math.PI*2);ctx.stroke();}
+  else if(k==="b"){ctx.beginPath();ctx.moveTo(-r,-r);ctx.lineTo(r,r);ctx.moveTo(r,-r);ctx.lineTo(-r,r);ctx.stroke();}
+  else if(k==="c"||k==="y"){ctx.beginPath();ctx.moveTo(-cell*.4,0);ctx.lineTo(cell*.4,0);ctx.stroke();}
+  else if(k==="h")ctx.strokeRect(-cell*.24,-cell*.24,cell*.48,cell*.48);
+  else if(k==="Q"){ctx.beginPath();ctx.moveTo(0,-cell*.4);ctx.lineTo(0,cell*.4);ctx.stroke();}
+  else if(k==="N"){ctx.fillStyle="#f5d33f";ctx.beginPath();ctx.arc(0,0,cell*.16,0,Math.PI*2);ctx.fill();}
+  else if(k==="H"){[-.15,.15].forEach(v=>{ctx.beginPath();ctx.moveTo(-cell*.35,v*cell);ctx.lineTo(cell*.35,v*cell);ctx.stroke();});}
+  ctx.restore();};
+ for(let z=0;z<m.d;z++)for(let x=0;x<m.w;x++){const k=m.b.layers[L][z][x],kb=L>0?m.b.layers[L-1][z][x]:".",px=ox+x*cell,py=oy+z*cell;
+  if(k!=="."){ctx.fillStyle=BLOCKS[k].c;ctx.fillRect(px,py,cell,cell);glyph(k,x,z,px,py);}
+  else if(kb!=="."){ctx.globalAlpha=.22;ctx.fillStyle=BLOCKS[kb].c;ctx.fillRect(px,py,cell,cell);ctx.globalAlpha=1;}
+  ctx.strokeStyle="rgba(0,0,0,.07)";ctx.lineWidth=1;ctx.strokeRect(px+.5,py+.5,cell-1,cell-1);}
+ ctx.strokeStyle="rgba(120,85,40,.35)";ctx.strokeRect(ox-.5,oy-.5,m.w*cell+1,m.d*cell+1);}
+function layerName(k){if(k==="p")return"Плита из гладкого песчаника (низ)";return BLOCKS[k].n;}
+function updateLayerList(){const L=state.layer-1,cnt={};for(const b of model.blocks)if(b.y===L)cnt[b.k]=(cnt[b.k]||0)+1;
+ const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ $("layerList").innerHTML=rows.length?rows.map(([k,n])=>`<div class="lrow"><span class="sw" style="background:${BLOCKS[k].c}"></span>${layerName(k)}<span class="cnt">× ${n}</span></div>`).join(""):'<div class="lrow">Слой пуст (воздух)</div>';
+ $("planTitle").textContent=`План слоя ${state.layer} / ${model.h}`;$("layerLabel").textContent=`Слой ${state.layer}/${model.h}`;}
+function updateMaterials(){const cnt={};for(const b of model.blocks){if(b.k==="d"||b.k==="n")continue;const key=b.k==="P"?"p":b.k;cnt[key]=(cnt[key]||0)+1;}
+ const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);let slots=0;
+ $("matBody").innerHTML=rows.map(([k,n])=>{slots+=Math.ceil(n/64);const st=n>=64?(n%64?`${Math.floor(n/64)} ст. + ${n%64}`:`${n/64} ст.`):`${n}`;
+  return`<tr><td><span class="sw" style="background:${BLOCKS[k].c}"></span></td><td>${BLOCKS[k].n.replace(" (низ)","")}</td><td class="num">${n}</td><td class="num">${st}</td></tr>`;}).join("");
+ $("matTotals").textContent=`Всего блоков: ${model.blocks.length} · ≈ ${slots} слотов · ${Math.ceil(slots/27)} шалкер`;}
+
+function diff(n){return n<=140?["Малый модуль","easy"]:n<=300?["Средний POI","med"]:["Крупный POI","hard"];}
+function buildCards(){let sum=0;const html=BUILDINGS.map((b,i)=>{const m=compile(b);sum+=m.blocks.length;const[dn,dc]=diff(m.blocks.length);
+  return`<div class="card" data-i="${i}"><div class="ic">${b.icon}</div><div class="nm">${b.name}</div><div class="mt">${m.w}×${m.h}×${m.d} · ${m.blocks.length} бл.</div><span class="chip ${dc}">${dn}</span></div>`;});
+ $("cards").innerHTML=html.filter((_,i)=>BUILDINGS[i].group===0).join("");
+ $("cards2").innerHTML=html.filter((_,i)=>BUILDINGS[i].group===1).join("");
+ $("sumBadge").textContent=`12 модулей для desertbr · ${sum} блоков суммарно · проверено под песчаную бурю`;
+ document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>select(+c.dataset.i)));}
+function select(i){state.bi=i;model=compile(BUILDINGS[i]);state.layer=model.h;setPlay(false);
+ view.theta=-0.6;view.tilt=0.5;view.zoom=1;const[dn,dc]=diff(model.blocks.length);
+ $("vName").textContent=BUILDINGS[i].icon+" "+BUILDINGS[i].name;
+ $("vMeta").innerHTML=`${model.w} × ${model.h} × ${model.d} · ${model.blocks.length} блоков · <span class="chip ${dc}">${dn}</span>`;
+ $("abName").textContent="Роль в матче и настройка плагина: "+BUILDINGS[i].name;$("abDesc").textContent=BUILDINGS[i].desc;
+ $("abTips").innerHTML=BUILDINGS[i].tips.map(t=>`<li>${t}</li>`).join("");
+ const sl=$("layerSlider");sl.max=model.h;sl.value=model.h;
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",+c.dataset.i===i));
+ updateMaterials();renderAll();}
+function renderAll(){render3d();renderPlan();updateLayerList();}
+function syncLayer(){$("layerSlider").value=state.layer;renderAll();}
+function setPlay(on){if(playTimer){clearInterval(playTimer);playTimer=null;}state.playing=on;
+ $("bPlay").textContent=on?"⏸ Пауза":"▶ Построить";$("bPlay").classList.toggle("on",on);
+ if(on){if(state.layer>=model.h){state.layer=1;syncLayer();}playTimer=setInterval(()=>{state.layer++;syncLayer();if(state.layer>=model.h)setPlay(false);},480);}}
+function setRot(on){if(rotTimer){clearInterval(rotTimer);rotTimer=null;}$("bRot").classList.toggle("on",on);if(on)rotTimer=setInterval(()=>{view.theta+=0.012;render3d();},33);}
+
+$("layerSlider").addEventListener("input",e=>{state.layer=+e.target.value;renderAll();});
+$("bPlay").addEventListener("click",()=>setPlay(!state.playing));
+$("bIso").addEventListener("click",()=>{state.isolate=!state.isolate;$("bIso").classList.toggle("on",state.isolate);$("bIso").textContent=state.isolate?"⧉ Все слои":"⧉ Только слой";render3d();});
+$("bRot").addEventListener("click",()=>setRot(!rotTimer));
+$("bFit").addEventListener("click",()=>{view.theta=-0.6;view.tilt=0.5;view.zoom=1;render3d();});
+const cv3=$("c3d");let drag=null;
+cv3.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv3.setPointerCapture(e.pointerId);});
+cv3.addEventListener("pointermove",e=>{if(!drag)return;view.theta+=(e.clientX-drag.x)*0.008;view.tilt=Math.max(.18,Math.min(.85,view.tilt+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};render3d();});
+cv3.addEventListener("pointerup",()=>drag=null);cv3.addEventListener("pointercancel",()=>drag=null);
+cv3.addEventListener("wheel",e=>{e.preventDefault();view.zoom=Math.max(.4,Math.min(4,view.zoom*Math.exp(-e.deltaY*0.001)));render3d();},{passive:false});
+cv3.addEventListener("dblclick",()=>{view.theta=-0.6;view.tilt=0.5;view.zoom=1;render3d();});
+$("c2d").addEventListener("mousemove",e=>{if(!planGeom)return;const r=e.target.getBoundingClientRect(),{ox,oy,cell}=planGeom;
+ const x=Math.floor((e.clientX-r.left-ox)/cell),z=Math.floor((e.clientY-r.top-oy)/cell),L=state.layer-1;
+ if(x<0||z<0||x>=model.w||z>=model.d){$("planStatus").textContent="Наведи на клетку — узнаешь блок";return;}
+ const k=model.b.layers[L][z][x];
+ if(k!==".")$("planStatus").textContent=`${layerName(k)} · (${x+1}, ${z+1})`;
+ else if(L>0&&model.b.layers[L-1][z][x]!==".")$("planStatus").textContent=`${layerName(model.b.layers[L-1][z][x])} — слой ниже`;
+ else $("planStatus").textContent="Пусто (воздух)";});
+$("c2d").addEventListener("mouseleave",()=>$("planStatus").textContent="Наведи на клетку — узнаешь блок");
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+ if(e.key==="ArrowRight"){state.layer=Math.min(model.h,state.layer+1);syncLayer();}
+ else if(e.key==="ArrowLeft"){state.layer=Math.max(1,state.layer-1);syncLayer();}
+ else if(e.key===" "){e.preventDefault();setPlay(!state.playing);}});
+window.addEventListener("resize",renderAll);
+buildCards();select(6);
+</script>
+</body>
+</html>

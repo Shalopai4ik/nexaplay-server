@@ -1,0 +1,9 @@
+name: NexaBackgroundMusic
+version: 1.0.0
+main: ru.nexaplay.music.BackgroundMusicPlugin
+api-version: '1.20'
+folia-supported: true
+commands:
+  music:
+    description: Фоновая музыка NexaPlay
+    usage: /music [list|play <1-10>|next|off|on]

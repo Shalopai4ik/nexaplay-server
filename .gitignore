@@ -1,0 +1,9 @@
+build/
+**/target/
+*.jar
+*.class
+*.log
+*.key
+*.pem
+.env
+.env.*

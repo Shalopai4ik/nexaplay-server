@@ -1,0 +1,57 @@
+header-footer:
+  enabled: true
+  designs:
+    lobby:
+      display-condition: "%world%=world_lobby"
+      header:
+        - ""
+        - "<#D1F9FF>❄</#D1F9FF> <#55D6FF>&lNexaPlay</#8CF5DD>&r <#D1F9FF>❄</#D1F9FF>"
+        - "<#B3F2FF>Новогоднее лобби</#B3F2FF>"
+        - ""
+      footer:
+        - "&#A9D7EAВ лобби &#E9FAFF%worldonline% &#51869E• &#A9D7EAНа сервере &#E9FAFF%online% &#51869E• &#A9D7EAПинг &#E9FAFF%ping% мс"
+        - "&#A9D7EA/event &#51869E— &#E9FAFFвыбор режима &#51869E• &#A9D7EA!сообщение &#51869E— &#E9FAFFобщий чат"
+        - ""
+    desert:
+      display-condition: "%world%=world_desert"
+      header:
+        - ""
+        - "<#FFD689>✦</#FFD689> <#E7AD58>&lNexaPlay</#FFE0A1>&r <#FFD689>✦</#FFD689>"
+        - "<#FFE1A1>Королевская битва</#FFE1A1>"
+        - ""
+      footer:
+        - "&#D5B785На арене &#FFF1CB%worldonline% &#AC7947• &#D5B785На сервере &#FFF1CB%online% &#AC7947• &#D5B785Пинг &#FFF1CB%ping% мс"
+        - "&#D5B785Буря каждые 40 с &#AC7947• &#D5B785/leaveevent &#AC7947• &#FFF1CBвыйти"
+        - ""
+    blood:
+      display-condition: "%world%=world_blood"
+      header:
+        - ""
+        - "<#FFAABC>✦</#FFAABC> <#FF617D>&lNexaPlay</#FFB1AB>&r <#FFAABC>✦</#FFAABC>"
+        - "<#FFB0BE>Кровавая луна</#FFB0BE>"
+        - ""
+      footer:
+        - "&#DBA4ACВ режиме &#FFF0F3%worldonline% &#A35569• &#DBA4ACНа сервере &#FFF0F3%online% &#A35569• &#DBA4ACПинг &#FFF0F3%ping% мс"
+        - "&#DBA4ACЧат режима &#A35569• &#DBA4AC!сообщение &#A35569— &#FFF0F3общий чат"
+        - ""
+    chimes:
+      display-condition: "%world%=world_chimes"
+      header:
+        - ""
+        - "<#C2F6FF>❄</#C2F6FF> <#8DEBFF>&lNexaPlay</#D4CAFF>&r <#C2F6FF>❄</#C2F6FF>"
+        - "<#8DEBFF>[Бой курантов]</#8DEBFF>"
+        - ""
+      footer:
+        - "&#A7D8E8На арене &#F0FAFF%worldonline% &#6E87B7• &#A7D8E8На сервере &#F0FAFF%online% &#6E87B7• &#A7D8E8Пинг &#F0FAFF%ping% мс"
+        - "&#A7D8E8/chimes leave &#6E87B7— &#F0FAFFвыйти &#6E87B7• &#A7D8E8!сообщение &#6E87B7— &#F0FAFFобщий чат"
+        - ""
+    default:
+      header:
+        - ""
+        - "<#C9BAFF>❄</#C9BAFF> <#B39BFF>&lNexaPlay</#DAD4FF>&r <#C9BAFF>❄</#C9BAFF>"
+        - "<#D9CCFF>Миры NexaPlay</#D9CCFF>"
+        - ""
+      footer:
+        - "&#B5A9D8На сервере &#F2EDFF%online% &#77669B• &#B5A9D8Пинг &#F2EDFF%ping% мс"
+        - "&#B5A9D8!сообщение &#77669B— &#F2EDFFобщий чат"
+        - ""

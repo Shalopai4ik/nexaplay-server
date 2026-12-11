@@ -1,0 +1,64 @@
+nexa_lobby_1:
+  change-interval: 9000
+  texts:
+  - '&#B3F2FF&lСЕЙЧАС В NEXAPLAY &#51869E- &#E9FAFF1/3'
+  - '&#B3F2FF&lВЫБОР РЕЖИМА &#51869E- &#E9FAFF2/3'
+  - '&#B3F2FF&lПРОФИЛЬ И КОСМЕТИКА &#51869E- &#E9FAFF3/3'
+nexa_lobby_2:
+  change-interval: 9000
+  texts:
+  - '&#A9D7EAВ лобби &#E9FAFF%worldonline%'
+  - '&#A9D7EAКоролевская битва'
+  - '&#A9D7EA/gadgets &#E9FAFFГаджеты'
+nexa_lobby_3:
+  change-interval: 9000
+  texts:
+  - '&#A9D7EAНа сервере &#E9FAFF%online%'
+  - '&#A9D7EAКровавая луна'
+  - '&#A9D7EA/profile &#E9FAFFПрофиль'
+nexa_lobby_4:
+  change-interval: 9000
+  texts:
+  - '&#A9D7EAСоединение &#E9FAFF%ping% мс'
+  - '&#A9D7EAБой курантов &#E9FAFF12 испытаний'
+  - '&#A9D7EA/perks &#E9FAFFПривилегии'
+nexa_desert_1:
+  change-interval: 9000
+  texts:
+  - '&#FFE1A1&lПЕСКИ И БУРЯ &#AC7947- &#FFF1CB1/2'
+  - '&#FFE1A1&lПАМЯТКА ВЫЖИВШЕГО &#AC7947- &#FFF1CB2/2'
+nexa_desert_2:
+  change-interval: 9000
+  texts:
+  - '&#D5B785На арене &#FFF1CB%worldonline%'
+  - '&#D5B785Запасай воду'
+nexa_desert_3:
+  change-interval: 9000
+  texts:
+  - '&#D5B785Соединение &#FFF1CB%ping% мс'
+  - '&#D5B785Следи за границей зоны'
+nexa_desert_4:
+  change-interval: 9000
+  texts:
+  - '&#D5B785Буря &#FFF1CBКаждые 40 с'
+  - '&#D5B785Чат всей сети &#FFF1CB!сообщение'
+nexa_blood_1:
+  change-interval: 9000
+  texts:
+  - '&#FFB0BE&lОБОРОНА ЯДРА &#A35569- &#FFF0F31/2'
+  - '&#FFB0BE&lПАМЯТКА КОМАНДЫ &#A35569- &#FFF0F32/2'
+nexa_blood_2:
+  change-interval: 9000
+  texts:
+  - '&#DBA4ACВ режиме &#FFF0F3%worldonline%'
+  - '&#DBA4ACСледи за атаками на ядро'
+nexa_blood_3:
+  change-interval: 9000
+  texts:
+  - '&#DBA4ACСоединение &#FFF0F3%ping% мс'
+  - '&#DBA4ACДержись рядом с командой'
+nexa_blood_4:
+  change-interval: 9000
+  texts:
+  - '&#DBA4ACЦель &#FFF0F3Защищай ядро'
+  - '&#DBA4ACЧат всей сети &#FFF0F3!сообщение'

@@ -1,0 +1,71 @@
+desert-br:
+  world: world_desert
+  # Матчевые точки рассчитываются по периметру от центра и start-size.
+  border:
+    center-x: 0
+    center-z: 0
+    start-size: 400
+    end-size: 40
+    shrink-delay-seconds: 60
+    shrink-seconds: 300
+  storm:
+    interval-seconds: 40
+    warning-seconds: 5
+    duration-seconds: 12
+    # Множитель количества частиц песка от 0.25 до 2.0.
+    particle-density: 1.25
+    visual:
+      radius: 30
+      period-ticks: 5
+      curtain:
+        lanes: 7
+        particles-per-lane: 10
+        reach: 19
+        step: 1.5
+        near-rgb: 12683088
+        far-rgb: 15846541
+        size: 3.3
+    outside-base-damage: 2.0
+    # Урон за тик проверки (каждые 5 тиков) в единицах здоровья.
+    damage: 2.0
+    # Дополнительный урон за каждый блок за границей зоны.
+    outside-damage-per-block: 0.5
+    outside-damage-max: 6.0
+    # Направление ветра для потоков песка.
+    wind:
+      x: 0.94
+      z: 0.34
+    shelter:
+      # На сколько блоков вверх искать сплошную крышу над головой.
+      scan-height: 10
+    # Эффекты тумана для игроков на открытом месте.
+    fog:
+      darkness-ticks: 35
+      blindness-ticks: 30
+      refresh-ticks: 10
+      slowness-ticks: 30
+      slowness-amplifier: 1
+  # Только тушканчики и верблюды; остальные мобы удаляются и не спавнятся.
+  wildlife:
+    jerboas: 10
+    jerboa-damage: 1.0
+    jerboa-name: "Тушканчик"
+    camels: 3
+    radius: 14
+    interval-seconds: 5
+    purge-extra-mobs: true
+  # Странники-торговцы на арене запрещены.
+  trader:
+    enabled: false
+  loot:
+    # Границы колец по расстоянию от центра арены.
+    pyramid-radius: 35
+    caravan-radius: 105
+    # Веса артефактов в центральном кольце.
+    artifact-weights:
+      staff: 25
+      bottle: 20
+      gust: 15
+      beacon: 15
+      camel: 15
+      filter: 10

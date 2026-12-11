@@ -1,0 +1,7 @@
+enabled-by-default: true
+volume: 0.42
+# notes works with an unmodified Minecraft client.
+# studio plays the rendered Ogg tracks. Configure the included resource pack before enabling it.
+mode: notes
+# Empty includes every world.
+worlds: []

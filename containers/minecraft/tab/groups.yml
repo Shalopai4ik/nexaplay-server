@@ -1,0 +1,71 @@
+op:
+  tabprefix: "&4[OP] &f%nexaprefix%"
+  tagprefix: "&4[OP] &f%nexaprefix%"
+admin:
+  tabprefix: "&c[Админ] &f%nexaprefix%"
+  tagprefix: "&c[Админ] &f%nexaprefix%"
+moderator:
+  tabprefix: "<#71DED7>[Модератор]</#71DED7> &f%nexaprefix%"
+  tagprefix: "<#71DED7>[Модератор]</#71DED7> &f%nexaprefix%"
+legend:
+  tabprefix: "&6[LEGEND] &f%nexaprefix%"
+  tagprefix: "&6[LEGEND] &f%nexaprefix%"
+mvp:
+  tabprefix: "&b[MVP] &f%nexaprefix%"
+  tagprefix: "&b[MVP] &f%nexaprefix%"
+vip:
+  tabprefix: "&a[VIP] &f%nexaprefix%"
+  tagprefix: "&a[VIP] &f%nexaprefix%"
+support-legend:
+  tabprefix: "&6[LEGEND] &f%nexaprefix%"
+  tagprefix: "&6[LEGEND] &f%nexaprefix%"
+support-mvp:
+  tabprefix: "&b[MVP] &f%nexaprefix%"
+  tagprefix: "&b[MVP] &f%nexaprefix%"
+support-vip:
+  tabprefix: "&a[VIP] &f%nexaprefix%"
+  tagprefix: "&a[VIP] &f%nexaprefix%"
+shard-nexa:
+  tabprefix: "&#F2DCAD[SHARD] &#F2DCAD%nexaprefix%"
+  tagprefix: "&#F2DCAD[SHARD] &#F2DCAD%nexaprefix%"
+spark-nexa:
+  tabprefix: "&#F9AE61[SPARK] &#F9AE61%nexaprefix%"
+  tagprefix: "&#F9AE61[SPARK] &#F9AE61%nexaprefix%"
+glow-nexa:
+  tabprefix: "&#FFE674[GLOW] &#FFE674%nexaprefix%"
+  tagprefix: "&#FFE674[GLOW] &#FFE674%nexaprefix%"
+pulse-nexa:
+  tabprefix: "&#FF898F[PULSE] &#FF898F%nexaprefix%"
+  tagprefix: "&#FF898F[PULSE] &#FF898F%nexaprefix%"
+surge-nexa:
+  tabprefix: "&#56DED7[SURGE] &#56DED7%nexaprefix%"
+  tagprefix: "&#56DED7[SURGE] &#56DED7%nexaprefix%"
+vortex-nexa:
+  tabprefix: "&#AC9CFF[VORTEX] &#AC9CFF%nexaprefix%"
+  tagprefix: "&#AC9CFF[VORTEX] &#AC9CFF%nexaprefix%"
+prism-nexa:
+  tabprefix: "&#FFA7DE[PRISM] &f%nexaprefix%"
+  tagprefix: "&#FFA7DE[PRISM] &#FFA7DE%nexaprefix%"
+  customtabname: "<#FFA7DE>%player%</#FFCE55>"
+eclipse-nexa:
+  tabprefix: "&#F19674[ECLIPSE] &f%nexaprefix%"
+  tagprefix: "&#F19674[ECLIPSE] &#F19674%nexaprefix%"
+  customtabname: "<#F19674>%player%</#FFCE55>"
+zenith-nexa:
+  tabprefix: "&#88D9FD[ZENITH] &f%nexaprefix%"
+  tagprefix: "&#88D9FD[ZENITH] &#88D9FD%nexaprefix%"
+  customtabname: "<#88D9FD>%player%</#FFCE55>"
+aether-nexa:
+  tabprefix: "&#90EEC4[AETHER] &f%nexaprefix%"
+  tagprefix: "&#90EEC4[AETHER] &#90EEC4%nexaprefix%"
+  customtabname: "<#90EEC4>%player%</#FFCE55>"
+nexus-nexa:
+  tabprefix: "&#FFCE55[NEXUS] &f%nexaprefix%"
+  tagprefix: "&#FFCE55[NEXUS] &#FFCE55%nexaprefix%"
+  customtabname: "<#FFA7DE>%player%</#FFCE55>"
+_DEFAULT_:
+  tabprefix: "%nexaprefix%"
+  tagprefix: "%nexaprefix%"
+  customtabname: "%player%"
+  tabsuffix: ""
+  tagsuffix: ""

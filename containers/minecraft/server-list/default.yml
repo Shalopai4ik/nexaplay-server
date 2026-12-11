@@ -1,0 +1,13 @@
+priority: 0
+motd:
+  - "<#C2F7FF>❄</#C2F7FF> <gradient:#B8F8FF:#52E2BF><bold>NexaPlay</bold></gradient> <dark_gray>•</dark_gray> <#FFD989>Новый год</#FFD989> <#C2F7FF>❄</#C2F7FF>"
+  - "<#FFD186>Королевская битва</#FFD186> <dark_gray>•</dark_gray> <#FF9BA8>Кровавая луна</#FF9BA8>"
+favicon: "nexaplay-new-year.png"
+playerCount:
+  hover:
+    - "<gold>     *</gold>"
+    - '<green>    /\ </green>'
+    - '<green>   /<red>o</red> \ </green>   <aqua><bold>NexaPlay</bold></aqua>'
+    - '<green>  / <yellow>o</yellow>  \ </green>  <white>С Новым годом!</white>'
+    - '<green> /______\ </green>'
+    - "<gold>    ||</gold>"

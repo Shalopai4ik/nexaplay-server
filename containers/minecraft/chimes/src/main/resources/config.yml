@@ -1,0 +1,77 @@
+chimes-revision: 3
+arena:
+  world: world_chimes
+  # On Paper, create a dedicated empty world when missing.
+  create-world: true
+  auto-build: true
+  # Перестраивать арену при старте сервера: гарантирует откат блоков,
+  # сломанных обрушением, если сервер упал посреди раунда.
+  rebuild-on-start: true
+  center-x: 0
+  center-z: 0
+  floor-y: 96
+  radius: 23
+  spawns:
+    - "0,-19"
+    - "15,-15"
+    - "19,0"
+    - "15,15"
+    - "0,19"
+    - "-15,15"
+    - "-19,0"
+    - "-15,-15"
+    - "8,-19"
+    - "19,8"
+    - "-8,19"
+    - "-19,-8"
+  # Постепенное обрушение крайних блоков арены к центру.
+  shrink:
+    enabled: true
+    interval-seconds: 65
+    max-layers: 8
+    minimum-radius: 9
+    layer-width: 2
+    warn-seconds: 3
+    blocks-per-tick: 48
+match:
+  excluded-origin-worlds: [world_desert, world_blood]
+  minimum-players: 2
+  maximum-players: 12
+  rounds: 1
+  countdown-seconds: 8
+  announcement-seconds: 5
+  between-trials-seconds: 5
+  pacing:
+    final-strike: 9
+    elapsed-seconds: 150
+    minimum-rest-seconds: 2
+    minimum-announcement-seconds: 3
+    shrink-interval-seconds: 20
+  points: [5, 3, 1]
+  between-rounds-seconds: 5
+  base-zone-damage: 2.0
+  # Единые пределы отталкивания: сила не уносит игрока за один удар.
+  knockback:
+    max-force: 0.44
+    vertical-base: 0.12
+    vertical-per-force: 0.15
+    max-vertical: 0.24
+    dash-vertical: 0.20
+  contested-gift:
+    # 0 disables the gift. A value from 1 to 11 ties it to that chime.
+    strike: 5
+    pickup-seconds: 5
+events:
+  # Freeze lasts 100 ticks. Set damage-basis to current for one third of remaining health.
+  freeze: {enabled: true, weight: 10, duration-seconds: 5, minimum-players: 1, announcement-seconds: 5, threshold: 0.06, allow-head-turn: true, head-turn-threshold-degrees: 2, damage-basis: max, freeze-ticks: 60}
+  hail: {enabled: true, weight: 10, duration-seconds: 15, minimum-players: 1, announcement-seconds: 5, warning-ticks: 20, wave-interval-ticks: 18, blocks-per-wave: 5, radius: 2.3, damage: 5.0, impact-knockback: 0.24, gift-chance: 0.12}
+  wind: {enabled: true, weight: 10, duration-seconds: 10, minimum-players: 1, announcement-seconds: 5, knockback: 0.34, crouch-multiplier: 0.25, shelter-multiplier: 0.15, velocity-retention: 0.48, vertical: 0.09}
+  ice: {enabled: true, weight: 10, duration-seconds: 12, minimum-players: 1, announcement-seconds: 5, delay-ticks: 25, count: 26, island-min-blocks: 3, island-max-blocks: 5}
+  fireworks: {enabled: true, weight: 10, duration-seconds: 18, minimum-players: 1, announcement-seconds: 5, warning-ticks: 20, wave-interval-ticks: 20, rockets-per-wave: 4, radius: 3.4, damage: 3.0, impact-knockback: 0.20}
+  skating: {enabled: true, weight: 10, duration-seconds: 15, minimum-players: 1, announcement-seconds: 5, glide: 1.13, speed-amplifier: 0, freeze-ticks: 40}
+  arsenal: {enabled: true, weight: 10, duration-seconds: 20, minimum-players: 2, announcement-seconds: 5, snowballs: 5, knockback: 0.5, dash: 0.42}
+  snowman: {enabled: true, weight: 10, duration-seconds: 7, minimum-players: 1, announcement-seconds: 6, carved-pumpkin: true, failure-damage: 4.0, first-finish-heal: 2.0}
+  ember: {enabled: true, weight: 10, duration-seconds: 18, minimum-players: 2, announcement-seconds: 5, distance: 4.5, cooldown-ticks: 15}
+  colors: {enabled: true, weight: 10, duration-seconds: 15, minimum-players: 1, announcement-seconds: 6, cycle-seconds: 5, collapse-ticks: 8, failure-damage: 4.0}
+  delivery: {enabled: true, weight: 10, duration-seconds: 20, minimum-players: 1, announcement-seconds: 6, failure-damage: 4.0, delivery-heal: 2.0, receiver-interval-seconds: 5, steal-grace-ticks: 16}
+  time-thief: {enabled: true, weight: 10, duration-seconds: 30, minimum-players: 2, announcement-seconds: 6, starting-seconds: 27, steal-seconds: 4, steal-cooldown-ticks: 20, hourglass-seconds: 5, hourglass-interval-seconds: 5, glowing-seconds: 2, knockback: 0.30}

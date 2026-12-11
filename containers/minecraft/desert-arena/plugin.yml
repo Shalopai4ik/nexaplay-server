@@ -1,0 +1,6 @@
+name: DesertArena
+version: '1.10.0'
+main: DesertArena
+api-version: '1.21'
+load: STARTUP
+

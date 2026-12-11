@@ -1,0 +1,10 @@
+name: NexaWinterLobby
+version: '1.2.4'
+main: NexaWinterLobby
+api-version: '1.21'
+depend: [AuthMe, event-server-core]
+softdepend: [Citizens]
+commands:
+  winter:
+    description: Open the NexaPlay winter cosmetics menu.
+    usage: /winter

@@ -1,0 +1,10 @@
+name: NexaParty
+version: '1.0.0'
+main: NexaParty
+api-version: '1.21'
+depend: [event-server-core, AuthMe]
+commands:
+  party:
+    aliases: [pati]
+    description: Invite friends and queue together
+    usage: /party [invite|accept|deny|leave|kick|promote|disband|chat]
